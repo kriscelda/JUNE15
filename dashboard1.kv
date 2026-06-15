@@ -1,0 +1,135 @@
+#:import dp kivy.metrics.dp
+
+<Dashboard>:
+    orientation: "vertical"
+    spacing: dp(10)
+    padding: dp(10)
+
+    canvas.before:
+        Color:
+            rgba: 0.12, 0.13, 0.14, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: "horizontal"
+
+        # CAMERA PANEL
+        BoxLayout:
+            size_hint_x: 0.78
+            canvas.before:
+                Color:
+                    rgba: 0.17, 0.18, 0.20, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+            padding: dp(5)
+            Image:
+                id: cam
+                allow_stretch: True
+                keep_ratio: True
+
+        # TELEMETRY PANEL
+        BoxLayout:
+            orientation: "vertical"
+            size_hint_x: 0.22
+            spacing: dp(8)
+            padding: dp(10)
+            canvas.before:
+                Color:
+                    rgba: 0.17, 0.18, 0.20, 1
+                RoundedRectangle:
+                    pos: self.pos
+                    size: self.size
+                    radius: [15]
+
+            Label:
+                text: "STEERING"
+                font_size: "30sp"
+                bold: True
+            Label:
+                id: steering
+                text: "0°"
+                font_size: "36sp"
+                bold: True
+                color: 0.3, 0.8, 1, 1
+
+            
+            ProgressBar:
+                id: throttle_bar
+                max: 100
+                value: 0
+            Label:
+                text: "THROTTLE"
+                font_size: "30sp"
+                bold: True
+            Label:
+                id: throttle
+                text: "0%"
+                font_size: "30sp"
+
+            Label:
+                text: "BRAKE"
+                font_size: "30sp"
+                bold: True
+            Label:
+                id: brake
+                text: "0%"
+                font_size: "30sp"
+            ProgressBar:
+                id: brake_bar
+                max: 100
+                value: 0
+            
+
+            Label:
+                text: "ENGINE CORNER"
+                font_size: "35sp"
+                bold: True
+            Label:
+                id: gear
+                text: "N"
+                font_size: "40sp"
+                bold: True
+                color: 1, 0.7, 0.2, 1
+            Label:
+                id: rpm
+                text: "1000 RPM"
+                font_size: "30sp"
+                bold: True
+                color: 1, 0.3, 0.3, 1
+
+            Label:
+                text: "SPEED"
+                font_size: "30sp"
+                bold: True
+            Label:
+                id: speed
+                text: "0 km/h"
+                font_size: "26sp"
+                bold: True
+
+    BoxLayout:
+        size_hint_y: 0.12
+        spacing: dp(10)
+        canvas.before:
+            Color:
+                rgba: 0.17, 0.18, 0.20, 1
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [15]
+
+        Label:
+            id: gps
+            text: "GPS: 0.000000, 0.000000"
+            font_size: "30sp"
+
+        Label:
+            id: status
+            text: "STATUS:OFFLINE"
+            font_size: "30sp"
+            bold: True
+            color: 1, 0, 0, 1
